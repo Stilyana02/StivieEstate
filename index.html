@@ -64,24 +64,7 @@
       </div>
     </div>
 
-    <div class="offer-grid">
-      <article class="offer-card">
-        <img src="offer-meat.jpg" alt="Предложение от брошурата">
-        <div class="offer-card-body"><span>АКТУАЛНА ОФЕРТА</span><h3>Подбрани месни продукти</h3><p>Виж цената и условията в брошурата.</p></div>
-      </article>
-      <article class="offer-card">
-        <img src="offer-chicken.jpg" alt="Предложение от брошурата">
-        <div class="offer-card-body"><span>АКТУАЛНА ОФЕРТА</span><h3>Пресни предложения</h3><p>Открий всички предложения за седмицата.</p></div>
-      </article>
-      <article class="offer-card">
-        <img src="offer-dairy.jpg" alt="Предложение от брошурата">
-        <div class="offer-card-body"><span>АКТУАЛНА ОФЕРТА</span><h3>Любими продукти</h3><p>Добри цени и богат избор в Стиви.</p></div>
-      </article>
-      <article class="offer-card">
-        <img src="offer-sweets.jpg" alt="Предложение от брошурата">
-        <div class="offer-card-body"><span>АКТУАЛНА ОФЕРТА</span><h3>Още предложения</h3><p>Разгледай всички страници на брошурата.</p></div>
-      </article>
-    </div>
+    <div class="offer-grid" id="offerGrid"></div>
 
   </div>
 </section>
@@ -111,7 +94,7 @@
 
     <div class="book-controls">
       <button id="prevBtn">← Предишна</button>
-      <span id="pageCounter">1 / 4</span>
+      <span id="pageCounter">1 / 1</span>
       <button id="nextBtn">Следваща →</button>
     </div>
     <div class="hint">На телефон плъзни наляво/надясно. На компютър използвай стрелките.</div>
@@ -194,6 +177,8 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

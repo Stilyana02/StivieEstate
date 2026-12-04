@@ -1,5 +1,5 @@
 
-const pages = [
+let pages = [
   "brochure/page-1.jpg",
   "brochure/page-2.jpg",
   "brochure/page-3.jpg",
@@ -357,3 +357,76 @@ zoomStage.addEventListener("touchend", e => {
   zoomSwipeX = null;
 }, { passive: true });
 
+
+
+/* ДАННИ ОТ SUPABASE (оферти и брошура) */
+
+const sbClient = window.supabase && window.SUPABASE_URL
+  ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY)
+  : null;
+
+async function loadBrochure() {
+  if (!sbClient) return;
+  const { data, error } = await sbClient
+    .from("brochure_pages")
+    .select("image_url")
+    .order("sort_order");
+  if (error || !data || !data.length) return;
+  pages = data.map(p => p.image_url);
+  current = 0;
+  show(0);
+}
+
+async function loadOffers() {
+  const grid = document.getElementById("offerGrid");
+  if (!grid || !sbClient) return;
+  const { data, error } = await sbClient
+    .from("offers")
+    .select("title, description, image_url")
+    .eq("active", true)
+    .order("sort_order");
+
+  grid.replaceChildren();
+
+  if (error || !data || !data.length) {
+    const p = document.createElement("p");
+    p.textContent = "Скоро ще качим нови предложения.";
+    grid.appendChild(p);
+    return;
+  }
+
+  data.forEach(o => {
+    const card = document.createElement("article");
+    card.className = "offer-card";
+
+    if (o.image_url) {
+      const img = document.createElement("img");
+      img.src = o.image_url;
+      img.alt = o.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      card.appendChild(img);
+    }
+
+    const body = document.createElement("div");
+    body.className = "offer-card-body";
+
+    const tag = document.createElement("span");
+    tag.textContent = "АКТУАЛНА ОФЕРТА";
+    const h3 = document.createElement("h3");
+    h3.textContent = o.title;
+    body.append(tag, h3);
+
+    if (o.description) {
+      const p = document.createElement("p");
+      p.textContent = o.description;
+      body.appendChild(p);
+    }
+
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+loadBrochure();
+loadOffers();
