@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Админ панел | Супермаркет Стиви</title>
+<style>
+  :root { --green:#1f7a3a; --bg:#f4f6f4; --card:#fff; --line:#dfe4df; --text:#1b1f1b; --muted:#6b736b; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--green); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:18px; margin:0; }
+  main { max-width:960px; margin:0 auto; padding:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { margin:0 0 12px; font-size:20px; }
+  input, textarea { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; margin-bottom:8px; }
+  input[type=checkbox] { width:auto; margin:0 6px 0 0; }
+  label.check { display:flex; align-items:center; margin-bottom:8px; }
+  button { padding:8px 14px; border:0; border-radius:6px; background:var(--green); color:#fff; font:inherit; cursor:pointer; }
+  button.ghost { background:#e8ece8; color:var(--text); }
+  button.danger { background:var(--red); }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .muted { color:var(--muted); font-size:14px; }
+  .thumb { width:110px; height:80px; object-fit:cover; border-radius:6px; border:1px solid var(--line); }
+  .offer { display:grid; grid-template-columns:120px 1fr; gap:14px; }
+  @media (max-width:600px) { .offer { grid-template-columns:1fr; } }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+  .page img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:6px; border:1px solid var(--line); }
+  .page .row { margin-top:6px; justify-content:space-between; }
+  #login { max-width:360px; margin:60px auto; }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; max-width:90vw; }
+  #toast.show { opacity:1; }
+  #toast.err { background:var(--red); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Админ панел · Стиви</h1>
+  <button id="logoutBtn" class="ghost" hidden>Изход</button>
+</header>
+
+<main>
+  <section id="login" class="card" hidden>
+    <h2>Вход</h2>
+    <input id="email" type="email" placeholder="Имейл" autocomplete="username">
+    <input id="password" type="password" placeholder="Парола" autocomplete="current-password">
+    <button id="loginBtn">Влез</button>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2>Нова оферта</h2>
+      <input id="newTitle" placeholder="Заглавие">
+      <textarea id="newDesc" rows="2" placeholder="Описание"></textarea>
+      <input id="newImage" type="file" accept="image/*">
+      <button id="addOfferBtn">Добави оферта</button>
+    </section>
+
+    <h2>Оферти</h2>
+    <div id="offersList"></div>
+
+    <section class="card" style="margin-top:28px">
+      <h2>Брошура</h2>
+      <p class="muted">Избери една или няколко снимки на страници. Те се компресират автоматично преди качване.</p>
+      <input id="pagesInput" type="file" accept="image/*" multiple>
+      <button id="addPagesBtn">Качи страници</button>
+    </section>
+    <div id="pagesList" class="grid"></div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
