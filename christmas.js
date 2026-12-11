@@ -21,15 +21,6 @@
   bar.append(a, sep, b);
   document.body.prepend(bar);
 
-  /* Шапка на Дядо Коледа върху логата */
-  var hatSvg = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M6 46 C10 22 28 6 52 10 C46 20 44 32 58 46 Z" fill="#c4161c"/><path d="M4 44 Q32 54 60 44 L60 54 Q32 62 4 54 Z" fill="#fff"/><circle cx="53" cy="10" r="7" fill="#fff"/></svg>';
-  document.querySelectorAll(".logo").forEach(function (l) {
-    var h = document.createElement("span");
-    h.className = "xmas-hat";
-    h.innerHTML = hatSvg;
-    l.appendChild(h);
-  });
-
   /* Гирлянди в секциите */
   document.querySelectorAll("section.offers-section, section.brochure, section.wine-section, section.about-section, section.contact").forEach(function (sec) {
     var g = document.createElement("div");
@@ -50,13 +41,6 @@
   /* Етикет и обратно броене в главната секция */
   var copy = document.querySelector(".hero-copy");
   if (copy) {
-    var sub = copy.querySelector(".hero-subtitle");
-    var pill = document.createElement("a");
-    pill.className = "xmas-pill";
-    pill.href = "#offers";
-    pill.textContent = "Празнични предложения →";
-    if (sub) copy.insertBefore(pill, sub); else copy.prepend(pill);
-
     var cd = document.createElement("div");
     cd.className = "xmas-cd";
     var lab = document.createElement("div");
