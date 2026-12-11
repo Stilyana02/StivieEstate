@@ -21,6 +21,83 @@
   bar.append(a, sep, b);
   document.body.prepend(bar);
 
+  /* Шапка на Дядо Коледа върху логата */
+  var hatSvg = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M6 46 C10 22 28 6 52 10 C46 20 44 32 58 46 Z" fill="#c4161c"/><path d="M4 44 Q32 54 60 44 L60 54 Q32 62 4 54 Z" fill="#fff"/><circle cx="53" cy="10" r="7" fill="#fff"/></svg>';
+  document.querySelectorAll(".logo").forEach(function (l) {
+    var h = document.createElement("span");
+    h.className = "xmas-hat";
+    h.innerHTML = hatSvg;
+    l.appendChild(h);
+  });
+
+  /* Гирлянди в секциите */
+  document.querySelectorAll("section.offers-section, section.brochure, section.wine-section, section.about-section, section.contact").forEach(function (sec) {
+    var g = document.createElement("div");
+    g.className = "xmas-swag";
+    g.setAttribute("aria-hidden", "true");
+    sec.prepend(g);
+  });
+
+  /* Поздрав във footer */
+  var foot = document.querySelector("footer");
+  if (foot) {
+    var fp = document.createElement("p");
+    fp.className = "xmas-foot";
+    fp.textContent = "Весели празници от екипа на Стиви!";
+    foot.appendChild(fp);
+  }
+
+  /* Етикет и обратно броене в главната секция */
+  var copy = document.querySelector(".hero-copy");
+  if (copy) {
+    var sub = copy.querySelector(".hero-subtitle");
+    var pill = document.createElement("a");
+    pill.className = "xmas-pill";
+    pill.href = "#offers";
+    pill.textContent = "Празнични предложения →";
+    if (sub) copy.insertBefore(pill, sub); else copy.prepend(pill);
+
+    var cd = document.createElement("div");
+    cd.className = "xmas-cd";
+    var lab = document.createElement("div");
+    lab.className = "xmas-cd-label";
+    var row = document.createElement("div");
+    row.className = "xmas-cd-row";
+    var nums = [], units = [];
+    ["дни", "часа", "мин.", "сек."].forEach(function (u) {
+      var b = document.createElement("div");
+      b.className = "xmas-cd-box";
+      var n = document.createElement("strong");
+      n.textContent = "0";
+      var sp = document.createElement("span");
+      sp.textContent = u;
+      b.append(n, sp);
+      row.append(b);
+      nums.push(n);
+      units.push(sp);
+    });
+    cd.append(lab, row);
+    copy.append(cd);
+
+    var pad = function (x) { return (x < 10 ? "0" : "") + x; };
+    var tickCd = function () {
+      var n = new Date(), y = n.getFullYear();
+      if (n.getMonth() === 0) { cd.hidden = true; return; }
+      var xm = new Date(y, 11, 25), ny = new Date(y + 1, 0, 1), t;
+      if (n < xm) { t = xm; lab.textContent = "До Коледа остават"; }
+      else { t = ny; lab.textContent = "До Нова година остават"; }
+      var s = Math.max(0, Math.floor((t - n) / 1000));
+      var dd = Math.floor(s / 86400);
+      nums[0].textContent = dd;
+      units[0].textContent = dd === 1 ? "ден" : "дни";
+      nums[1].textContent = pad(Math.floor((s % 86400) / 3600));
+      nums[2].textContent = pad(Math.floor((s % 3600) / 60));
+      nums[3].textContent = pad(s % 60);
+    };
+    tickCd();
+    setInterval(tickCd, 1000);
+  }
+
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var cv = document.createElement("canvas");
