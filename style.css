@@ -717,3 +717,18 @@ body.zoom-open {
   }
 
 }
+
+
+/* МАГАЗИНИ */
+.stores-section{background:#161616;color:#fff;padding:72px 0 76px}
+.stores-section h2{color:#fff}
+.stores-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.store-card{background:#1f1f1f;border:1px solid #2c2c2c;border-top:4px solid #a40000;border-radius:8px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.store-city{font-size:11px;letter-spacing:2px;font-weight:900;color:#f3c43c}
+.store-card h3{margin:4px 0 0;font-size:22px;line-height:1.2}
+.store-card p{margin:0;color:#bbb;line-height:1.5}
+.store-card .store-link{margin-top:auto;padding-top:16px;font-weight:900;font-size:14px;color:#fff}
+.store-card .store-link:hover{color:#f3c43c}
+@media(max-width:1000px){.stores-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.stores-grid{grid-template-columns:1fr}}
+.store-card .store-hours{color:#f3c43c;font-weight:700;margin-top:6px}
