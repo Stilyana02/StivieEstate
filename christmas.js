@@ -22,7 +22,7 @@
   document.body.prepend(bar);
 
   /* Гирлянди в секциите */
-  document.querySelectorAll("section.offers-section, section.brochure, section.wine-section, section.about-section, section.contact").forEach(function (sec) {
+  document.querySelectorAll("section.offers-section, section.brochure, section.wine-section, section.about-section, section.stores-section").forEach(function (sec) {
     var g = document.createElement("div");
     g.className = "xmas-swag";
     g.setAttribute("aria-hidden", "true");

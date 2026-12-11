@@ -7,6 +7,7 @@
 <title>Супермаркет Стиви | Качество и вкус всеки ден!</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="christmas.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -21,7 +22,6 @@
       <a href="#offers">Оферти</a>
       <a href="#brochure">Брошура</a>
       <a href="#wine">Stivi Estate</a>
-      <a href="#stores">Магазини</a>
       <a href="#contact">Контакти</a>
     </nav>
     <div class="nav-phone">☎ <a href="tel:+359896711697">0896 711 697</a></div>
@@ -133,82 +133,72 @@
       <h2>Вашият супермаркет за всеки ден.</h2>
       <p>Супермаркет Стиви предлага богат избор от хранителни продукти, актуални предложения и удобно пазаруване във Велико Търново.</p>
       <div class="facts">
-        <div><strong>07:00–22:00</strong><span>Всеки ден</span></div>
-        <div><strong>Велико Търново</strong><span>ул. Професор Илия Янулов 1</span></div>
+        <div><strong>4 магазина</strong><span>Велико Търново и Килифарево</span></div>
+        <div><strong>Всеки ден</strong><span>Отворено през цялата седмица</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<!-- STORES -->
-<section id="stores" class="stores-section">
+<section id="contact" class="stores-section">
   <div class="container">
     <div class="section-head light-head">
       <div>
-        <span class="eyebrow">МАГАЗИНИ</span>
-        <h2>Нашите магазини</h2>
-        <p>Четири адреса във Велико Търново и Килифарево.</p>
+        <span class="eyebrow">МАГАЗИНИ И КОНТАКТИ</span>
+        <h2>Намерете ни</h2>
+        <p>Четири магазина във Велико Търново и Килифарево, отворени всеки ден.</p>
+        <p class="stores-phone">📞 <a class="phone" href="tel:+359896711697">0896 711 697</a></p>
       </div>
     </div>
-    <div class="stores-grid">
-      <article class="store-card">
-        <span class="store-city">ВЕЛИКО ТЪРНОВО</span>
-        <h3>кв. Колю Фичето</h3>
-        <p>ул. Професор Илия Янулов 1</p>
-        <p class="store-hours">Всеки ден: 07:00 – 22:00</p>
-        <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D1%83%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%20%D0%A1%D1%82%D0%B8%D0%B2%D0%B8%2C%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%20%D0%A2%D1%8A%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D0%BE%D1%80%20%D0%98%D0%BB%D0%B8%D1%8F%20%D0%AF%D0%BD%D1%83%D0%BB%D0%BE%D0%B2%201" target="_blank" rel="noopener">Отвори в Google Maps →</a>
-      </article>
-      <article class="store-card">
-        <span class="store-city">ВЕЛИКО ТЪРНОВО</span>
-        <h3>кв. Бузлуджа</h3>
-        <p>ул. Георги Живков 1</p>
-        <p class="store-hours">Всеки ден: 07:30 – 21:30</p>
-        <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D1%83%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%20%D0%A1%D1%82%D0%B8%D0%B2%D0%B8%2C%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%20%D0%A2%D1%8A%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D0%BA%D0%B2.%20%D0%91%D1%83%D0%B7%D0%BB%D1%83%D0%B4%D0%B6%D0%B0%2C%20%D1%83%D0%BB.%20%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%20%D0%96%D0%B8%D0%B2%D0%BA%D0%BE%D0%B2%201" target="_blank" rel="noopener">Отвори в Google Maps →</a>
-      </article>
-      <article class="store-card">
-        <span class="store-city">ВЕЛИКО ТЪРНОВО</span>
-        <h3>кв. Акация</h3>
-        <p>ул. Пейо Яворов 38</p>
-        <p class="store-hours">Всеки ден: 07:00 – 21:00</p>
-        <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D1%83%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%20%D0%A1%D1%82%D0%B8%D0%B2%D0%B8%2C%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%20%D0%A2%D1%8A%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D0%BA%D0%B2.%20%D0%90%D0%BA%D0%B0%D1%86%D0%B8%D1%8F%2C%20%D1%83%D0%BB.%20%D0%9F%D0%B5%D0%B9%D0%BE%20%D0%AF%D0%B2%D0%BE%D1%80%D0%BE%D0%B2%2038" target="_blank" rel="noopener">Отвори в Google Maps →</a>
-      </article>
-      <article class="store-card">
-        <span class="store-city">КИЛИФАРЕВО</span>
-        <h3>гр. Килифарево</h3>
-        <p>ул. Ст. Параскова 1</p>
-        <p class="store-hours">Всеки ден: 07:00 – 21:00</p>
-        <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D1%83%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%20%D0%A1%D1%82%D0%B8%D0%B2%D0%B8%2C%20%D0%9A%D0%B8%D0%BB%D0%B8%D1%84%D0%B0%D1%80%D0%B5%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%A1%D1%82.%20%D0%9F%D0%B0%D1%80%D0%B0%D1%81%D0%BA%D0%BE%D0%B2%D0%B0%201" target="_blank" rel="noopener">Отвори в Google Maps →</a>
-      </article>
+    <div class="stores-layout">
+      <div class="stores-list">
+        <article class="store-card" data-lat="43.077875" data-lng="25.607404" tabindex="0">
+          <span class="store-num">1</span>
+          <div class="store-body">
+            <span class="store-city">ВЕЛИКО ТЪРНОВО</span>
+            <h3>кв. Колю Фичето</h3>
+            <p class="store-addr">ул. Професор Илия Янулов 1</p>
+            <p class="store-hours">Всеки ден: 07:00 – 22:00</p>
+            <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.077875,25.607404" target="_blank" rel="noopener">Упътване в Google Maps →</a>
+          </div>
+        </article>
+        <article class="store-card" data-lat="43.06864" data-lng="25.608128" tabindex="0">
+          <span class="store-num">2</span>
+          <div class="store-body">
+            <span class="store-city">ВЕЛИКО ТЪРНОВО</span>
+            <h3>кв. Бузлуджа</h3>
+            <p class="store-addr">ул. Георги Живков 1</p>
+            <p class="store-hours">Всеки ден: 07:30 – 21:30</p>
+            <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.06864,25.608128" target="_blank" rel="noopener">Упътване в Google Maps →</a>
+          </div>
+        </article>
+        <article class="store-card" data-lat="43.082235" data-lng="25.613401" tabindex="0">
+          <span class="store-num">3</span>
+          <div class="store-body">
+            <span class="store-city">ВЕЛИКО ТЪРНОВО</span>
+            <h3>кв. Акация</h3>
+            <p class="store-addr">ул. Пейо Яворов 38</p>
+            <p class="store-hours">Всеки ден: 07:00 – 21:00</p>
+            <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=43.082235,25.613401" target="_blank" rel="noopener">Упътване в Google Maps →</a>
+          </div>
+        </article>
+        <article class="store-card" data-lat="42.994905" data-lng="25.618651" tabindex="0">
+          <span class="store-num">4</span>
+          <div class="store-body">
+            <span class="store-city">КИЛИФАРЕВО</span>
+            <h3>гр. Килифарево</h3>
+            <p class="store-addr">ул. Ст. Параскова 1</p>
+            <p class="store-hours">Всеки ден: 07:00 – 21:00</p>
+            <a class="store-link" href="https://www.google.com/maps/search/?api=1&amp;query=42.994905,25.618651" target="_blank" rel="noopener">Упътване в Google Maps →</a>
+          </div>
+        </article>
+      </div>
+      <div class="stores-map-wrap">
+        <div id="storesMap" role="region" aria-label="Карта на магазините"></div>
+        <button type="button" id="storesAll" class="stores-all">Покажи всички магазини</button>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="contact" class="section contact">
-  <div class="container contact-grid">
-    <div>
-      <span class="eyebrow">ПОСЕТЕТЕ НИ</span>
-      <h2>Супермаркет Стиви</h2>
-      <p>📍 <strong>гр. Велико Търново, ул. Професор Илия Янулов 1</strong></p>
-      <p>🕒 <strong>07:00 – 22:00, всеки ден</strong></p>
-      <p>📞 <a class="phone" href="tel:+359896711697">0896 711 697</a></p>
-      <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Supermarket+Stivi,+Veliko+Tarnovo,+ul.+Professor+Iliya+Yanulov+1" target="_blank" rel="noopener">Отвори в Google Maps</a>
-    </div><div class="map">
-      
-        <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2914.2673202994524!2d25.607404000000002!3d43.077875000000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40a925e06dfa187d%3A0x9573f54e0968504f!2z0KHRgtC40LLQuA!5e0!3m2!1sbg!2sbg!4v1791558410928!5m2!1sbg!2sbg"
-            title="Местоположение на Супермаркет Стиви">
-            width="600"
-            height="450" 
-            style="border:0;"
-            allowfullscreen="" 
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin">
-          
-            
-        </iframe>
-    </div>
-   
   </div>
 </section>
 
@@ -225,6 +215,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="stores.js"></script>
 <script src="christmas.js" defer></script>
 </body>
 </html>

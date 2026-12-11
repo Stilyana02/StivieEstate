@@ -719,16 +719,38 @@ body.zoom-open {
 }
 
 
-/* МАГАЗИНИ */
+/* МАГАЗИНИ И КАРТА */
 .stores-section{background:#161616;color:#fff;padding:72px 0 76px}
 .stores-section h2{color:#fff}
-.stores-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.store-card{background:#1f1f1f;border:1px solid #2c2c2c;border-top:4px solid #a40000;border-radius:8px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.stores-section .phone{color:#f3c43c;font-weight:900;font-size:20px}
+.stores-section .stores-phone{margin:14px 0 0}
+.stores-layout{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:stretch}
+.stores-list{display:flex;flex-direction:column;gap:14px}
+.store-card{display:flex;gap:16px;align-items:flex-start;background:#1f1f1f;border:1px solid #2c2c2c;border-left:4px solid #a40000;border-radius:8px;padding:18px 20px;cursor:pointer;transition:.2s ease}
+.store-card:hover{background:#262626}
+.store-card.active{background:#2d1717;border-color:#a40000;box-shadow:0 8px 24px #0006}
+.store-card:focus-visible{outline:2px solid #f3c43c;outline-offset:2px}
+.store-num{flex:none;width:34px;height:34px;border-radius:50%;background:#a40000;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.store-body{display:flex;flex-direction:column;gap:3px;min-width:0}
 .store-city{font-size:11px;letter-spacing:2px;font-weight:900;color:#f3c43c}
-.store-card h3{margin:4px 0 0;font-size:22px;line-height:1.2}
-.store-card p{margin:0;color:#bbb;line-height:1.5}
-.store-card .store-link{margin-top:auto;padding-top:16px;font-weight:900;font-size:14px;color:#fff}
+.store-card h3{margin:2px 0 0;font-size:20px;line-height:1.2}
+.store-card p{margin:0;color:#bbb;line-height:1.45}
+.store-card .store-hours{color:#f3c43c;font-weight:700}
+.store-card .store-link{margin-top:6px;font-weight:900;font-size:13px;color:#fff}
 .store-card .store-link:hover{color:#f3c43c}
-@media(max-width:1000px){.stores-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.stores-grid{grid-template-columns:1fr}}
-.store-card .store-hours{color:#f3c43c;font-weight:700;margin-top:6px}
+.stores-map-wrap{position:relative;min-height:520px;border-radius:10px;overflow:hidden;border:1px solid #2c2c2c}
+#storesMap{position:absolute;inset:0;background:#222}
+#storesMap.map-failed{display:flex;align-items:center;justify-content:center;color:#bbb}
+.stores-all{position:absolute;top:12px;right:12px;z-index:500;padding:9px 14px;border:0;border-radius:6px;background:#fff;color:#161616;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.stores-all:hover{background:#f3c43c}
+.store-pin{background:none;border:0}
+.store-pin span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50% 50% 50% 0;background:#a40000;border:2px solid #fff;box-shadow:0 4px 10px #0006;transform:rotate(-45deg)}
+.store-pin b{transform:rotate(45deg);color:#fff;font:800 14px/1 Arial,sans-serif}
+.store-pin.active span{background:#f3c43c}
+.store-pin.active b{color:#161616}
+.stores-map-wrap .leaflet-popup-content{margin:12px 16px;font:14px/1.4 Arial,sans-serif;color:#222}
+.stores-map-wrap .leaflet-popup-content strong{display:block;font-size:15px}
+@media(max-width:900px){
+  .stores-layout{grid-template-columns:1fr}
+  .stores-map-wrap{order:-1;min-height:380px}
+}
