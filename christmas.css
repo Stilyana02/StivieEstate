@@ -77,21 +77,6 @@
 
 /* ===== Допълнителна празнична украса ===== */
 
-/* Шапка на Дядо Коледа върху логото */
-.xmas .logo { position: relative; }
-.xmas-hat {
-  position: absolute;
-  left: -10px;
-  top: -22px;
-  width: 46px;
-  height: 40px;
-  transform: rotate(-14deg);
-  pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35));
-}
-.xmas-hat svg { width: 100%; height: 100%; display: block; }
-
 /* Гирлянд в горната част на всяка секция */
 .xmas section { position: relative; }
 .xmas-swag {
@@ -102,23 +87,6 @@
   z-index: 3;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 120 30'%3E%3Cpath d='M0 2 Q60 24 120 2' fill='none' stroke='%23356b48' stroke-width='2'/%3E%3Ccircle cx='30' cy='13.5' r='5' fill='%23c4161c'/%3E%3Ccircle cx='60' cy='16.5' r='5' fill='%23e4b75b'/%3E%3Ccircle cx='90' cy='13.5' r='5' fill='%23c4161c'/%3E%3Ccircle cx='28.5' cy='11.5' r='1.4' fill='%23fff' fill-opacity='.7'/%3E%3Ccircle cx='58.5' cy='14.5' r='1.4' fill='%23fff' fill-opacity='.7'/%3E%3Ccircle cx='88.5' cy='11.5' r='1.4' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 30px;
 }
-
-/* Бутон-етикет в главната секция */
-.xmas-pill {
-  display: inline-block;
-  margin-bottom: 16px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #a40000, #c4161c);
-  border: 1px solid #e4b75b;
-  color: #fff;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-decoration: none;
-  box-shadow: 0 6px 18px #0005;
-}
-.xmas-pill:hover { filter: brightness(1.1); }
 
 /* Обратно броене */
 .xmas-cd {
