@@ -83,6 +83,7 @@ async function loadOffers() {
 function offerCard(o, i) {
   const title = h("input", { value: o.title, placeholder: "Заглавие" });
   const desc = h("textarea", { value: o.description || "", rows: 2, placeholder: "Описание" });
+  const price = h("input", { value: o.price || "", placeholder: "Цена, напр. 4,50 €/кг" });
   const active = h("input", { type: "checkbox", checked: o.active });
   const file = h("input", { type: "file", accept: "image/*" });
 
@@ -92,6 +93,7 @@ function offerCard(o, i) {
         const patch = {
           title: title.value.trim(),
           description: desc.value.trim() || null,
+          price: price.value.trim() || null,
           active: active.checked
         };
         if (!patch.title) throw new Error("Заглавието е задължително");
@@ -127,7 +129,7 @@ function offerCard(o, i) {
   return h("div", { class: "card offer" },
     o.image_url ? h("img", { class: "thumb", src: o.image_url, alt: "" }) : h("div", { class: "thumb" }),
     h("div", {},
-      title, desc,
+      title, desc, price,
       h("label", { class: "check" }, active, "Показвай в сайта"),
       h("div", { class: "muted" }, "Смяна на снимката:"), file,
       h("div", { class: "row" }, save, up, down, del)
@@ -147,12 +149,14 @@ $("#addOfferBtn").onclick = async () => {
     const { error } = await sb.from("offers").insert({
       title,
       description: $("#newDesc").value.trim() || null,
+      price: $("#newPrice").value.trim() || null,
       image_url,
       sort_order
     });
     if (error) throw error;
     $("#newTitle").value = "";
     $("#newDesc").value = "";
+    $("#newPrice").value = "";
     $("#newImage").value = "";
     toast("Офертата е добавена");
     loadOffers();

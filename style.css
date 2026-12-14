@@ -771,3 +771,9 @@ body.zoom-open {
       linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.30) 30%, rgba(0,0,0,0.62) 65%, rgba(0,0,0,0.88) 100%);
   }
 }
+
+/* Топ оферти – ценови етикет */
+.offer-card{position:relative}
+.offer-card img{background:#fff;object-fit:contain}
+.offer-price{position:absolute;right:12px;top:calc(190px - 22px);transform:translateY(-100%);background:#c40000;color:#fff;font-weight:900;font-size:18px;line-height:1;padding:9px 13px;border-radius:8px;box-shadow:0 6px 14px #0004;white-space:nowrap}
+@media(max-width:800px){.offer-price{top:calc(190px - 14px);font-size:17px}}

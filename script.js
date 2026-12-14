@@ -380,11 +380,18 @@ async function loadBrochure() {
 async function loadOffers() {
   const grid = document.getElementById("offerGrid");
   if (!grid || !sbClient) return;
-  const { data, error } = await sbClient
+  let { data, error } = await sbClient
     .from("offers")
-    .select("title, description, image_url")
+    .select("title, description, image_url, price")
     .eq("active", true)
     .order("sort_order");
+  if (error) {
+    ({ data, error } = await sbClient
+      .from("offers")
+      .select("title, description, image_url")
+      .eq("active", true)
+      .order("sort_order"));
+  }
 
   grid.replaceChildren();
 
@@ -406,13 +413,19 @@ async function loadOffers() {
       img.loading = "lazy";
       img.decoding = "async";
       card.appendChild(img);
+      if (o.price) {
+        const badge = document.createElement("div");
+        badge.className = "offer-price";
+        badge.textContent = o.price;
+        card.appendChild(badge);
+      }
     }
 
     const body = document.createElement("div");
     body.className = "offer-card-body";
 
     const tag = document.createElement("span");
-    tag.textContent = "АКТУАЛНА ОФЕРТА";
+    tag.textContent = "ТОП ОФЕРТА";
     const h3 = document.createElement("h3");
     h3.textContent = o.title;
     body.append(tag, h3);
