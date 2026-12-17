@@ -777,3 +777,14 @@ body.zoom-open {
 .offer-card img{background:#fff;object-fit:contain}
 .offer-price{position:absolute;right:12px;top:calc(190px - 22px);transform:translateY(-100%);background:#c40000;color:#fff;font-weight:900;font-size:18px;line-height:1;padding:9px 13px;border-radius:8px;box-shadow:0 6px 14px #0004;white-space:nowrap}
 @media(max-width:800px){.offer-price{top:calc(190px - 14px);font-size:17px}}
+
+/* Празнично работно време */
+.holiday-hours{margin-top:36px;background:#1f1f1f;border:1px solid #2c2c2c;border-top:4px solid #f3c43c;border-radius:10px;padding:22px 24px 18px}
+.holiday-hours h3{margin:0 0 14px;font-size:22px;color:#f3c43c}
+.holiday-scroll{overflow-x:auto}
+.holiday-hours table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.holiday-hours th,.holiday-hours td{padding:10px 12px;text-align:center;border-top:1px solid #2c2c2c;white-space:nowrap}
+.holiday-hours thead th{border-top:0;color:#fff;font-size:13px;letter-spacing:.4px;font-weight:900}
+.holiday-hours tbody th{text-align:left;color:#f3c43c;font-weight:900}
+.holiday-hours td{color:#ddd;font-weight:700}
+@media(max-width:600px){.holiday-hours{padding:18px 14px 14px}.holiday-hours h3{font-size:19px}}
