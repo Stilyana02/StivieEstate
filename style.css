@@ -779,12 +779,25 @@ body.zoom-open {
 @media(max-width:800px){.offer-price{top:calc(190px - 14px);font-size:17px}}
 
 /* Празнично работно време */
-.holiday-hours{margin-top:36px;background:#1f1f1f;border:1px solid #2c2c2c;border-top:4px solid #f3c43c;border-radius:10px;padding:22px 24px 18px}
-.holiday-hours h3{margin:0 0 14px;font-size:22px;color:#f3c43c}
-.holiday-scroll{overflow-x:auto}
-.holiday-hours table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
-.holiday-hours th,.holiday-hours td{padding:10px 12px;text-align:center;border-top:1px solid #2c2c2c;white-space:nowrap}
-.holiday-hours thead th{border-top:0;color:#fff;font-size:13px;letter-spacing:.4px;font-weight:900}
-.holiday-hours tbody th{text-align:left;color:#f3c43c;font-weight:900}
-.holiday-hours td{color:#ddd;font-weight:700}
-@media(max-width:600px){.holiday-hours{padding:18px 14px 14px}.holiday-hours h3{font-size:19px}}
+.holiday-hours{margin-top:44px;padding:34px 28px 30px;border-radius:14px;border:1px solid #6a1a1a;background:radial-gradient(circle at 12% 0%,#7a0d0d 0,#4a0808 45%,#2a0505 100%);box-shadow:0 18px 40px #0007;position:relative;overflow:hidden}
+.holiday-hours::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff40 1.5px,transparent 2px),radial-gradient(circle,#ffffff22 1px,transparent 1.5px);background-size:76px 76px,43px 43px;background-position:0 0,22px 30px;pointer-events:none}
+.holiday-head{position:relative;text-align:center;margin-bottom:26px}
+.holiday-head .eyebrow{color:#f3c43c}
+.holiday-head h3{margin:8px 0 8px;font-size:34px;line-height:1.1;color:#fff}
+.holiday-head h3::before,.holiday-head h3::after{content:"\2744";color:#f3c43c;font-size:.6em;margin:0 14px;vertical-align:middle}
+.holiday-head p{margin:0;color:#f4d6d6;font-size:15px}
+.holiday-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.holiday-card{background:#fff8ec;color:#2a0a0a;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px #0006;border-top:5px solid #f3c43c}
+.holiday-store{padding:16px 18px 12px;border-bottom:1px dashed #d9c7a6}
+.holiday-store span{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#a40000}
+.holiday-store h4{margin:4px 0 0;font-size:21px;line-height:1.15;color:#2a0a0a}
+.holiday-card ul{list-style:none;margin:0;padding:6px 0 8px}
+.holiday-card li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 18px;font-size:14px}
+.holiday-card li+li{border-top:1px solid #efe2c8}
+.holiday-card li .hd{display:flex;flex-direction:column;font-weight:900;color:#2a0a0a;line-height:1.2}
+.holiday-card li em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.8px;color:#a40000;text-transform:uppercase;margin-top:2px}
+.holiday-card li b{font-weight:900;font-size:14px;color:#2a0a0a;white-space:nowrap}
+.holiday-card li.hl{background:#fdeaea}
+.holiday-card li.hl b{color:#fff;background:#b40000;padding:5px 9px;border-radius:6px}
+@media(max-width:1000px){.holiday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.holiday-hours{padding:26px 14px 20px}.holiday-head h3{font-size:25px}.holiday-head h3::before,.holiday-head h3::after{margin:0 8px}.holiday-grid{grid-template-columns:1fr}}
